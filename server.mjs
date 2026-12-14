@@ -8,6 +8,7 @@ const MODEL_TIMEOUT_MS = 300;
 const TOPICS = ["delivery", "pricing", "other"];
 
 const html = await readFile(new URL("./index.html", import.meta.url));
+const formScript = await readFile(new URL("./triage-form.mjs", import.meta.url));
 
 function json(response, status, body) {
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
@@ -48,6 +49,11 @@ export function createApp() {
     if (request.method === "GET" && request.url === "/") {
       response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       response.end(html);
+      return;
+    }
+    if (request.method === "GET" && request.url === "/triage-form.mjs") {
+      response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+      response.end(formScript);
       return;
     }
     if (request.method !== "POST" || request.url !== "/api/triage") {
